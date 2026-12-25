@@ -202,6 +202,6 @@ def list_policies(u=Depends(current_user)):
 @app.get("/api/health")
 def health(): return {"ok":True,"product":"SİGORTA360","mode":"MVP"}
 
-app.mount("/static", StaticFiles(directory=BASE/"static"), name="static")
+
 @app.get("/")
-def index(): return FileResponse(BASE/"static"/"index.html")
+def index(): return FileResponse(BASE/"index.html")
