@@ -3,6 +3,7 @@ import os, sqlite3, secrets, hashlib, hmac, json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Depends, Header
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
@@ -11,6 +12,7 @@ BASE = Path(__file__).parent
 DB = BASE / "sigorta360.db"
 SECRET = os.environ.get("SIGORTA360_SECRET", "DEMO-ONLY-change-this-secret-before-deploying")
 app = FastAPI(title="SİGORTA360 API", version="0.1.0")
+app.add_middleware(CORSMiddleware, allow_origins=["https://ne183.github.io"], allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 
 def conn():
     c = sqlite3.connect(DB)
